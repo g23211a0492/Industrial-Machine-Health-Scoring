@@ -25,7 +25,6 @@ It provides a real-time dashboard displaying machine telemetry, health scores, f
 - Matplotlib, Seaborn and Plotly
 - Joblib
 
-## System Architecture
 
 ## System Architecture
 
@@ -34,22 +33,57 @@ flowchart TD
     A["Simulated Industrial Sensors"] --> B["MQTT Sensor Simulator"]
     B --> C["Mosquitto MQTT Broker"]
     C --> D["MQTT AI Subscriber"]
-
     D --> E["Random Forest - Failure Risk Prediction"]
     D --> F["Isolation Forest - Anomaly Detection"]
-
     E --> G["Machine Health Scoring"]
     F --> G
-
     G --> H["Maintenance Priority and Recommendations"]
     G --> I["MQTT Health and Alert Topics"]
     H --> I
-
     C --> J["Streamlit Dashboard"]
     I --> J
-
     J --> K["Machine Monitoring, Health Scores, Charts and Alerts"]
 ```
+
+## Dashboard Screenshots
+
+### 1. Machine Monitoring Overview
+
+![Dashboard Overview](screenshots/01-dashboard-overview.png)
+
+### 2. Sensor Monitoring
+
+![Sensor Monitoring](screenshots/02-sensor-monitoring-top.png)
+
+![Sensor Monitoring Details](screenshots/03-sensor-monitoring-details.png)
+
+### 3. Equipment Health Scoring
+
+![Equipment Health M001](screenshots/04-equipment-health-m001.png)
+
+![Equipment Health M002](screenshots/05-equipment-health-m002.png)
+
+![Equipment Health M003](screenshots/06-equipment-health-m003.png)
+
+![Equipment Health M004](screenshots/07-equipment-health-m004.png)
+
+![Equipment Health M005](screenshots/08-equipment-health-m005.png)
+
+### 4. Health Score History
+
+![Health Score History](screenshots/09-health-score-history.png)
+
+### 5. Alerts and Maintenance
+
+![Alerts and Maintenance](screenshots/10-alerts-maintenance.png)
+
+![Maintenance Alerts](screenshots/11-alerts-maintenance-more.png)
+
+### 6. Analytics and Reports
+
+![Analytics and Reports](screenshots/12-analytics-reports.png)
+
+
 
 ## Machine Learning Models
 
