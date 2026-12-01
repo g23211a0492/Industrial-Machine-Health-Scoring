@@ -1,0 +1,175 @@
+# Industrial Machine Health Scoring
+
+An AI-based industrial machine health monitoring and predictive maintenance system using Machine Learning, MQTT and Streamlit.
+
+## Project Overview
+
+This project monitors industrial machine operating conditions, predicts potential failures and identifies abnormal operating patterns using machine learning algorithms.
+
+It provides a real-time dashboard displaying machine telemetry, health scores, failure risk, anomaly detection results and maintenance recommendations.
+
+**Note:** This is a software-based simulation project. It uses the AI4I 2020 Predictive Maintenance synthetic benchmark dataset and simulated sensor telemetry. No physical industrial sensors are connected.
+
+## Technologies Used
+
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- Random Forest
+- Logistic Regression
+- Isolation Forest
+- Streamlit
+- MQTT
+- Mosquitto Broker
+- Paho-MQTT
+- Matplotlib, Seaborn and Plotly
+- Joblib
+
+## System Architecture
+
+1. Simulated sensors generate machine operating parameters.
+2. MQTT publishes telemetry to the Mosquitto broker.
+3. The AI subscriber receives machine telemetry.
+4. Random Forest estimates machine failure risk.
+5. Isolation Forest detects abnormal operating conditions.
+6. A project-defined health scoring algorithm combines model outputs.
+7. Maintenance priorities and recommendations are generated.
+8. Streamlit displays the results through a monitoring dashboard.
+
+## Machine Learning Models
+
+- Random Forest – Machine failure prediction.
+- Logistic Regression – Comparative classification model.
+- Isolation Forest – Unsupervised anomaly detection.
+
+### Random Forest Evaluation
+
+Optimized classification threshold: 0.33
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 98.2% |
+| Precision | 79.63% |
+| Recall | 63.24% |
+| F1-score | 70.49% |
+| ROC-AUC | 96.61% |
+| Average Precision | 78.02% |
+
+These results are from the held-out test set of the AI4I 2020 dataset.
+
+## Health Scoring
+
+The project combines:
+- 70% failure-risk contribution
+- 30% anomaly-severity contribution
+
+The resulting project-defined score categorizes machines as Healthy, Good, Warning, Poor or Critical.
+
+This is an experimental project metric, not a certified industrial safety indicator.
+
+## Project Structure
+
+```text
+Industrial-Machine-Health-Scoring/
+├── dashboard/
+│   └── app.py
+├── datasets/
+│   └── ai4i2020.csv
+├── models/
+│   ├── isolation_forest.pkl
+│   ├── logistic_regression.pkl
+│   ├── optimized_random_forest.pkl
+│   ├── random_forest.pkl
+│   └── preprocessor.pkl
+├── notebooks/
+├── results/
+├── src/
+│   ├── anomaly_detection.py
+│   ├── data_analysis.py
+│   ├── health_score.py
+│   ├── maintenance_recommendation.py
+│   ├── mqtt_ai_subscriber.py
+│   ├── mqtt_sensor_simulator.py
+│   ├── optimize_model.py
+│   ├── preprocess_data.py
+│   └── train_model.py
+├── .streamlit/
+│   └── config.toml
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/g23211a0492/Industrial-Machine-Health-Scoring.git
+cd Industrial-Machine-Health-Scoring
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Install and start Mosquitto
+
+Install the Mosquitto MQTT broker and ensure that it is running on localhost port 1883.
+
+## Running the Project
+
+Open three separate terminals from the project directory.
+
+**Terminal 1 – Sensor Simulator**
+
+```bash
+python src/mqtt_sensor_simulator.py
+```
+
+**Terminal 2 – AI Subscriber**
+
+```bash
+python src/mqtt_ai_subscriber.py
+```
+
+**Terminal 3 – Streamlit Dashboard**
+
+```bash
+python -m streamlit run dashboard/app.py
+```
+
+Open:
+
+http://localhost:8501
+
+## Dataset
+
+This project uses the AI4I 2020 Predictive Maintenance Dataset from the UCI Machine Learning Repository.
+
+Dataset source: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+
+## Future Enhancements
+
+- Integration with physical industrial sensors.
+- Cloud-based machine monitoring.
+- Advanced predictive maintenance models.
+- Improved anomaly detection.
+- Historical health trend analysis.
+
+## Author
+
+GitHub: https://github.com/g23211a0492

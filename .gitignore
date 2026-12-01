@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.streamlit/secrets.toml
+.vscode/
+.DS_Store
+*.log
+results/machine_health_history.csv
+results/machine_sensor_history.csv
+results/maintenance_recommendations.csv
+results/X_train.csv
+results/X_test.csv
+results/y_train.csv
+results/y_test.csv

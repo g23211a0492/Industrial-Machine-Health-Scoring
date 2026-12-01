@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+plotly
+joblib
+jupyter
+streamlit>=1.40
+paho-mqtt>=2.0

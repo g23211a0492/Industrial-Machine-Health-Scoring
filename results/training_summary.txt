@@ -1,0 +1,7 @@
+MACHINE LEARNING TRAINING SUMMARY
+
+              Model  Accuracy  Precision   Recall  F1 Score  ROC-AUC  Average Precision
+      Random Forest    0.9800   0.937500 0.441176  0.600000 0.966055           0.780222
+Logistic Regression    0.8245   0.141772 0.823529  0.241901 0.906954           0.381762
+
+Both trained models have been saved.
