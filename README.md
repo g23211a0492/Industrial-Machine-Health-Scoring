@@ -27,14 +27,29 @@ It provides a real-time dashboard displaying machine telemetry, health scores, f
 
 ## System Architecture
 
-1. Simulated sensors generate machine operating parameters.
-2. MQTT publishes telemetry to the Mosquitto broker.
-3. The AI subscriber receives machine telemetry.
-4. Random Forest estimates machine failure risk.
-5. Isolation Forest detects abnormal operating conditions.
-6. A project-defined health scoring algorithm combines model outputs.
-7. Maintenance priorities and recommendations are generated.
-8. Streamlit displays the results through a monitoring dashboard.
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["Simulated Industrial Sensors"] --> B["MQTT Sensor Simulator"]
+    B --> C["Mosquitto MQTT Broker"]
+    C --> D["MQTT AI Subscriber"]
+
+    D --> E["Random Forest - Failure Risk Prediction"]
+    D --> F["Isolation Forest - Anomaly Detection"]
+
+    E --> G["Machine Health Scoring"]
+    F --> G
+
+    G --> H["Maintenance Priority and Recommendations"]
+    G --> I["MQTT Health and Alert Topics"]
+    H --> I
+
+    C --> J["Streamlit Dashboard"]
+    I --> J
+
+    J --> K["Machine Monitoring, Health Scores, Charts and Alerts"]
+```
 
 ## Machine Learning Models
 
